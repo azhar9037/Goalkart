@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="about-hero text-center py-5">
+    <div class="container">
+        <h1 class="fw-bold display-5">About GOALKART</h1>
+        <p class="lead mt-3">
+            India’s Trusted Football Jersey Store – Made For True Fans.
+        </p>
+    </div>
+</section>
+
+
+<section class="about-content py-5">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <!-- Left Content -->
+            <div class="col-lg-6 mb-4">
+                <h3 class="fw-bold mb-3">Who We Are</h3>
+                <p>
+                    GOALKART is a premium football merchandise store dedicated to
+                    passionate fans across India. With over <strong>50,000+ happy customers</strong>
+                    and more than <strong>7 years of experience</strong>, we specialize in delivering
+                    top-quality football jerseys and gear.
+                </p>
+
+                <p>
+                    Our mission is simple — bring authentic fan culture closer to you.
+                    Whether you're supporting your favorite club or representing your
+                    favorite player, we ensure premium quality, perfect fit, and fast delivery.
+                </p>
+            </div>
+
+            <!-- Right Image -->
+            <div class="col-lg-6 text-center">
+                <img src="{% static 'logo1.png' %}" class="img-fluid about-logo" width="300">
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="about-features py-5 text-center">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-box p-4">
+                    <i class="fa-solid fa-star feature-icon"></i>
+                    <h5 class="fw-bold mt-3">Premium Quality</h5>
+                    <p>High-grade fabric with perfect stitching and detailing.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-box p-4">
+                    <i class="fa-solid fa-truck feature-icon"></i>
+                    <h5 class="fw-bold mt-3">Fast Delivery</h5>
+                    <p>Safe and quick shipping across India.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-box p-4">
+                    <i class="fa-solid fa-users feature-icon"></i>
+                    <h5 class="fw-bold mt-3">Trusted by Fans</h5>
+                    <p>More than 50,000 satisfied football lovers.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="about-cta text-center py-5">
+    <div class="container">
+        <h3 class="fw-bold mb-3">Ready to Support Your Team?</h3>
+        <a href="{% url 'home' %}" class="btn btn-dark px-5 py-2">
+            Shop Now
+        </a>
+    </div>
+</section>
+
+{% endblock %}

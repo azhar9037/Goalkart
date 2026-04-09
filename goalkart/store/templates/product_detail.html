@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5">
+    <div class="row">
+
+        <!-- PRODUCT IMAGE -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <img src="{{ product.image.url }}" class="card-img-top img-fluid" alt="{{ product.name }}">
+            </div>
+        </div>
+
+        <!-- PRODUCT DETAILS -->
+        <div class="col-md-6">
+            <h2 class="mb-3">{{ product.name }}</h2>
+            <p class="text-muted">{{ product.description }}</p>
+            <h4 class="mb-3 text-success">₹{{ product.price }}</h4>
+
+            <!-- SIZE + ADD TO CART FORM -->
+            <form method="post" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+
+                <!-- Dynamic Sizes Dropdown -->
+                {% if product.variants.all %}
+                    <label class="fw-bold mb-2">Select Size:</label>
+                    <select name="variant_id" class="form-control mb-3" required>
+                        <option value="" disabled selected>Choose Size</option>
+                        {% for variant in product.variants.all %}
+                            {% if variant.stock > 0 %}
+                                <option value="{{ variant.id }}">
+                                    Size {{ variant.size }} ({{ variant.stock }} left)
+                                </option>
+                            {% else %}
+                                <option disabled>
+                                    Size {{ variant.size }} (Out of stock)
+                                </option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                {% endif %}
+
+                <button type="submit" class="btn btn-success w-100">
+                    Add to Cart
+                </button>
+            </form>
+
+            <hr>
+
+            <!-- REVIEWS -->
+            <h5 class="mb-3">Reviews</h5>
+            {% for review in reviews.all %}
+                <div class="card mb-2 shadow-sm">
+                    <div class="card-body">
+                        <strong>{{ review.user.username }}</strong>
+                        <span class="text-warning">{{ review.rating }}★</span>
+                        <p class="mb-0">{{ review.comment }}</p>
+                        <small class="text-muted">{{ review.created_at|date:"d M Y, H:i" }}</small>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No reviews yet.</p>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+<!-- ================= CUSTOM STYLE ================= -->
+<style>
+    .card-img-top {
+        object-fit: cover;
+        height: 400px; /* uniform image height */
+        width: 100%;
+    }
+
+    @media (max-width: 768px) {
+        .card-img-top {
+            height: 300px;
+        }
+    }
+</style>
+
+{% endblock %}

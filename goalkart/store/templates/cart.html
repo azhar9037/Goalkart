@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="mb-4">Your Cart</h2>
+
+{% if cart_items %}
+
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Size</th>
+            <th width="200">Quantity</th>
+            <th>Subtotal</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart_items %}
+        <tr>
+            <td>
+                <img src="{{ item.variant.product.image.url }}" width="60">
+                {{ item.variant.product.name }}
+            </td>
+
+            <td>
+                {{ item.variant.size }}
+            </td>
+
+            <td>
+                <a href="{% url 'decrement_cart' item.variant.id %}" 
+                   class="btn btn-sm btn-outline-dark">-</a>
+
+                <span class="mx-2">{{ item.quantity }}</span>
+
+                <a href="{% url 'increment_cart' item.variant.id %}" 
+                   class="btn btn-sm btn-outline-dark">+</a>
+            </td>
+
+            <td>₹{{ item.subtotal }}</td>
+
+            <td>
+                <a href="{% url 'remove_from_cart' item.variant.id %}" 
+                   class="btn btn-sm btn-danger">
+                    Remove
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4 class="text-end">Total: ₹{{ total }}</h4>
+
+<div class="text-end">
+    <a href="{% url 'checkout' %}" class="btn btn-success btn-lg">
+        Place Order
+    </a>
+</div>
+
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+
+{% endblock %}

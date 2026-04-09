@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+
+<h2 class="mb-4 text-center">Admin Dashboard</h2>
+
+<div class="row g-4">
+
+    <!-- Total Products -->
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Total Products</h5>
+                <p class="card-text display-5 fw-bold">{{ products_count }}</p>
+                <a href="{% url 'admin:store_product_changelist' %}" class="btn btn-primary btn-sm">Manage Products</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Categories -->
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Total Categories</h5>
+                <p class="card-text display-5 fw-bold">{{ categories_count }}</p>
+                <a href="{% url 'admin:store_category_changelist' %}" class="btn btn-primary btn-sm">Manage Categories</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Orders -->
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Total Orders</h5>
+                <p class="card-text display-5 fw-bold">{{ orders_count }}</p>
+                <a href="{% url 'admin:store_order_changelist' %}" class="btn btn-primary btn-sm">Manage Orders</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="text-center mt-5">
+    <a href="/admin/" class="btn btn-danger btn-lg">Go to Django Admin</a>
+</div>
+
+</div>
+{% endblock %}

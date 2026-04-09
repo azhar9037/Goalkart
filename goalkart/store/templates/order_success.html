@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="text-center">
+    <h2 class="text-success">Order Placed Successfully!</h2>
+    <p>Order ID: #{{ order.id }}</p>
+    <p>Total Paid: ₹{{ order.total_price }}</p>
+
+    <a href="{% url 'home' %}" class="btn btn-dark mt-3">
+        Continue Shopping
+    </a>
+</div>
+
+{% endblock %}

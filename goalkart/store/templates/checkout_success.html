@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Thank you for your order!</h2>
+<p>Order ID: {{ order.id }}</p>
+<p>Total Paid: ₹{{ order.total_price }}</p>
+<a href="{% url 'home' %}" class="btn btn-primary">Back to Home</a>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ================= HERO CAROUSEL ================= -->
+<div class="container-fluid px-0 mb-5">
+    <div id="homeCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" style="height: 80vh;">
+        <div class="carousel-inner h-100">
+            {% for img in carousel_images %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %} h-100">
+                <img src="{% static img %}" class="d-block w-100 h-100" style="object-fit: cover;" alt="Slide">
+            </div>
+            {% endfor %}
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</div>
+
+<!-- ================= PRODUCT GRID ================= -->
+<div class="container">
+    <div class="row">
+        {% for product in products %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <div class="card product-card h-100 shadow-sm d-flex flex-column">
+
+                <!-- PRODUCT IMAGE -->
+                <div class="product-img-wrapper">
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                </div>
+
+                <!-- PRODUCT DETAILS -->
+                <div class="card-body text-center d-flex flex-column justify-content-between">
+                    <h6 class="card-title fw-bold product-title">{{ product.name }}</h6>
+                    <p class="fw-bold text-success product-price">₹{{ product.price }}</p>
+
+                    <a href="{% url 'product_detail' product.id %}" class="btn btn-dark btn-sm mt-2 w-100">
+                        View
+                    </a>
+
+                    {% if product.variants.all %}
+                    <form method="post" action="{% url 'add_to_cart' %}" class="mt-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        <select name="variant_id" class="form-select form-select-sm mb-2" required>
+                            <option value="" disabled selected>Size</option>
+                            {% for variant in product.variants.all %}
+                                {% if variant.stock > 0 %}
+                                    <option value="{{ variant.id }}">Size {{ variant.size }} ({{ variant.stock }} left)</option>
+                                {% else %}
+                                    <option disabled>Size {{ variant.size }} (Out of stock)</option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-success btn-sm w-100">Add to Cart</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ================= CUSTOM CSS ================= -->
+<style>
+    /* Set uniform product card image height */
+    .product-img-wrapper {
+        height: 250px;
+        overflow: hidden;
+    }
+
+    .product-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+    }
+
+    .product-img-wrapper img:hover {
+        transform: scale(1.05);
+    }
+
+    .product-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    @media (max-width: 768px) {
+        .product-img-wrapper {
+            height: 200px;
+        }
+    }
+</style>
+
+{% endblock %}
